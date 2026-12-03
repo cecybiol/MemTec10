@@ -1,0 +1,16 @@
+# Adaptar nombre e IP/rango de la red. Guardar en /etc/apache2/sites-available/equipos.conf
+<VirtualHost *:80>
+    ServerName equipos.intra.test
+    DocumentRoot /srv/et10-equipos/public
+    <Directory /srv/et10-equipos/public>
+        Options -Indexes -ExecCGI
+        AllowOverride None
+        Require ip 192.168.1.0/24
+        DirectoryIndex index.php
+    </Directory>
+    <FilesMatch ".php$">
+        SetHandler "proxy:unix:/run/php/php8.1-fpm.sock|fcgi://localhost/"
+    </FilesMatch>
+    ErrorLog ${APACHE_LOG_DIR}/et10-equipos-error.log
+    CustomLog ${APACHE_LOG_DIR}/et10-equipos-access.log combined
+</VirtualHost>

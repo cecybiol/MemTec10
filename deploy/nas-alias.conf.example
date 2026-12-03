@@ -1,0 +1,12 @@
+# Agregar dentro del VirtualHost que servirá el NAS. Ajustar ruta y red.
+# Los archivos quedan disponibles para la red indicada: este acceso es independiente de la sesión PHP.
+Alias /programas/ /srv/nas/programas/
+<Directory /srv/nas/programas/>
+    Options -Indexes -ExecCGI
+    AllowOverride None
+    Require ip 192.168.1.0/24
+    SetHandler default-handler
+    <FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|htaccess)$">
+        Require all denied
+    </FilesMatch>
+</Directory>
