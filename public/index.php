@@ -4,6 +4,10 @@ require __DIR__.'/../app/catalog.php';
 require __DIR__.'/../app/presentation.php';
 $page=(string)($_GET['page']??'dashboard');
 $error='';
+if ($page==='credentials' && ($_POST['action']??'')!=='logout') {
+ require __DIR__.'/../app/credentials.php';
+ exit;
+}
 if ($_SERVER['REQUEST_METHOD']==='POST') {
  checkCsrf();
  $action=(string)($_POST['action']??'');
