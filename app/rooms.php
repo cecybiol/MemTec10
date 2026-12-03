@@ -4,7 +4,8 @@ if ($roomId) {
  $room=query('SELECT * FROM rooms WHERE id=?',[$roomId])->fetch();
  if (!$room) { http_response_code(404); echo '<div class="notice error">Sala inexistente.</div>'; return; }
  ?>
- <a class="back" href="index.php?page=rooms">← Todas las salas</a>
+ <?php if(admin()): ?><a class="button" href="index.php?page=credentials&amp;room=<?= (int)$roomId ?>">Contraseñas</a><?php endif; ?>
+<a class="back" href="index.php?page=rooms">← Todas las salas</a>
  <section class="card"><h2><?=e($room['name'])?></h2><p><?=nl2br(e($room['description']))?></p><p>Responsable: <?=e($room['responsible']?:'Sin registrar')?></p>
  <?php if(canEdit()):?><p><a href="index.php?page=rooms&edit=<?=$roomId?>">Editar sala</a> · <a class="button" href="index.php?page=equipment&edit=0&room=<?=$roomId?>">+ Registrar equipo en esta sala</a></p><?php endif;?></section>
  <section class="card"><h2>Inventario por tipo</h2><?php
